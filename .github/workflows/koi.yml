@@ -6,7 +6,7 @@ on:
     - cron: "20 0 * * *"
   workflow_dispatch:
   push:
-    paths: [.github/workflows/koi.yml]
+    paths: [.github/workflows/koi.yml, card/render.py]
 
 permissions:
   contents: write
@@ -24,11 +24,15 @@ jobs:
           body: asagi
           size: 768x256
           scale: 1
-      - name: Commit the koi if it changed
+      - name: Refresh the numbers on the card
+        run: python3 card/render.py
+        env:
+          GH_TOKEN: ${{ github.token }}
+      - name: Commit what changed
         run: |
-          git add koi/koi.gif
+          git add koi/koi.gif card/*.svg
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit --quiet --message "koi: draw the day's koi"
+          git commit --quiet --message "nightly koi and card"
           git push --quiet
