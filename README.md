@@ -1,43 +1,32 @@
-# Rohit Kumar Shaw
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/chip-dark.svg">
+    <img src="assets/chip-light.svg" width="640" alt="A chip labelled Rohit Kumar Shaw, firmware engineer. Its pins are the hardware, systems and protocols I work with.">
+  </picture>
+</p>
 
-Firmware engineer. I write code that has to be right the first time, because by the time it fails, it's usually inside something you can't easily open back up.
+<p align="center">
+  I write code that has to be right the first time,<br>because it usually ends up inside something you can't easily open back up.
+</p>
 
-Currently at **anedya.io**, Ahmedabad: building the low-level stack for a Beken BK7258, which is a chip most of the internet hasn't written a single line of documentation for. That's been the job, lately: reading silence where a datasheet should be, and turning it into something that works.
+<p align="center">
+  Now at <a href="https://anedya.io">anedya.io</a>, building the low-level stack for a chip with almost no documentation.
+</p>
 
-[shawrhit@gmail.com](mailto:shawrhit@gmail.com) · [linkedin.com/in/shawrhit](https://linkedin.com/in/shawrhit) · [shaws.systems](https://shaws.systems)
+<p align="center">
+  <a href="https://shaws.systems">Website</a> &nbsp;·&nbsp; <a href="https://linkedin.com/in/shawrhit">LinkedIn</a> &nbsp;·&nbsp; <a href="mailto:shawrhit@gmail.com">Email</a>
+</p>
 
----
+<p align="center">
+  <img src="koi/koi.gif" width="560" alt="A pixel-art koi, redrawn every night from my GitHub activity">
+</p>
 
-## What I've been building
+| Things I've built | |
+|:--|:--|
+| **WebRTC on the BK7258** | Peer-to-peer 720p video on a chip that, as far as I can tell, never had it |
+| **Cyclotron control** | Safety-critical PSoC firmware for the stripper at VECC |
+| **KryOS** | A cold-chain gateway for medicine that keeps going when its nodes disagree |
+| **ESP32 MQTT managers** | Arduino libraries for [Azure](https://github.com/shawrhit/ESP32_Azure_MQTT_Manager) and [AWS](https://github.com/shawrhit/ESP32_AWS_MQTT_Manager), in the Library Manager |
+| **[SimLab](https://simlab.shaws.systems)** | An 8085 and 8051 trainer kit in the browser that can step backwards |
 
-**A WebRTC port that, as far as I can tell, didn't exist before.**
-Ported `libpeer` onto the BK7258 — dual RISC-V, Armino/FreeRTOS, 8MB PSRAM, no prior art. Killed by pthread and mbedtls linker errors on the first attempt, alive again after finding the one flag (`MBEDTLS_SSL_DTLS_SRTP`) buried in the mbedtls config that nobody thought to mention. Now does 720p peer-to-peer and holds a stable connection over TURN relay, confirmed frame-by-frame in `webrtc-internals`. Small thing to describe, took a while to earn.
-
-**A cyclotron doesn't get to fail gracefully.**
-Earlier, at VECC — the Department of Atomic Energy's cyclotron facility — I wrote PSoC firmware for stripper control: multi-slave I2C, fault detection, watchdog recovery. Safety-critical in the literal sense. Good training for caring about edge cases.
-
----
-
-## Longer-running things
-
-**KryOS** — a fault-tolerant edge gateway for medical cold-chain monitoring, built as my undergraduate thesis. Buildroot Linux on a Raspberry Pi 4, ESP-MESH for quorum consensus between nodes, a custom kernel driver (`kryos_spi.ko`), and a protocol I called ASQC for keeping state honest when nodes disagree. Headed for an IEEE journal, supervised by Dr. Rupaban Subadar.
-
-**Two Arduino libraries, actually in the Library Manager** — `ESP32_Azure_MQTT_Manager` and `ESP32 AWS MQTT Manager`. Native MQTT-over-TLS, zero dependency on external clients, built because the existing options all made you choose between convenience and control. [GitHub →](https://github.com/shawrhit)
-
----
-
-## Stack, roughly
-
-```
-RTOS & low-level    FreeRTOS, bare-metal C, ISR design, watchdog recovery
-Silicon              BK7258 (RISC-V), ESP32, PSoC 5LP, PIC, Raspberry Pi
-Wire protocols       MQTT, WebRTC/libpeer, TURN/STUN, Modbus, I2C, SPI, UART
-Systems              Buildroot Linux, custom kernel drivers, Docker toolchains
-Also                 Python, applied ML (unsupervised learning, RL)
-```
-
----
-
-*The closer the code sits to the hardware, the fewer places there are left to hide.*
-
-<img src="koi/koi.gif" width="100%" alt="A pixel-art koi, redrawn every night from my GitHub activity">
+<p align="center"><sub><i>The closer the code sits to the hardware, the fewer places there are left to hide.</i></sub></p>
