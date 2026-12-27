@@ -1,0 +1,34 @@
+name: Koi
+
+on:
+  schedule:
+    # Just after midnight UTC, so the koi shows the day that just ended.
+    - cron: "20 0 * * *"
+  workflow_dispatch:
+  push:
+    paths: [.github/workflows/koi.yml]
+
+permissions:
+  contents: write
+
+concurrency: koi
+
+jobs:
+  koi:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      # https://github.com/yalongwastaken/git-koi, pinned to v1.1.0
+      - uses: yalongwastaken/git-koi@823084f43a5aed8f4472fd0385c1670bf0cbc4c1
+        with:
+          body: asagi
+          size: 768x256
+          scale: 1
+      - name: Commit the koi if it changed
+        run: |
+          git add koi/koi.gif
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit --quiet --message "koi: draw the day's koi"
+          git push --quiet
