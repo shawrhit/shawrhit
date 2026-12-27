@@ -39,3 +39,5 @@ Also                 Python, applied ML (unsupervised learning, RL)
 ---
 
 *The closer the code sits to the hardware, the fewer places there are left to hide.*
+
+<img src="koi/koi.gif" width="100%" alt="A pixel-art koi, redrawn every night from my GitHub activity">
